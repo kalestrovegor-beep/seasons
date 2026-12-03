@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сезоны — Новогодний снег на рабочий стол Windows</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2b7de9;
+            --accent: #ff4757;
+            --gold: #ffd32a;
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.18);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at top, #18285e 0%, #090d24 65%, #040612 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .garland-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            z-index: 10;
+            pointer-events: none;
+            border-top: 3px solid #2d5a27;
+        }
+
+        .bulb {
+            width: 14px;
+            height: 22px;
+            border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+            margin-top: -2px;
+            animation: glow 1.5s infinite alternate;
+        }
+
+        .bulb:nth-child(5n+1) { background: #ff5252; box-shadow: 0 4px 18px #ff5252; animation-delay: 0s; }
+        .bulb:nth-child(5n+2) { background: #33d9b2; box-shadow: 0 4px 18px #33d9b2; animation-delay: 0.3s; }
+        .bulb:nth-child(5n+3) { background: #34ace0; box-shadow: 0 4px 18px #34ace0; animation-delay: 0.6s; }
+        .bulb:nth-child(5n+4) { background: #ffda79; box-shadow: 0 4px 18px #ffda79; animation-delay: 0.9s; }
+        .bulb:nth-child(5n+5) { background: #cd84f1; box-shadow: 0 4px 18px #cd84f1; animation-delay: 1.2s; }
+
+        @keyframes glow {
+            from { opacity: 0.45; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1.1); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 5;
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 80px 20px 60px;
+            text-align: center;
+        }
+
+        .new-year-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #ff4757, #ffa502, #ff4757);
+            background-size: 200% auto;
+            color: #fff;
+            font-weight: 800;
+            font-size: 1.05rem;
+            padding: 10px 26px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 24px;
+            box-shadow: 0 0 25px rgba(255, 165, 2, 0.5);
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine { to { background-position: 200% center; } }
+
+        h1 {
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 18px;
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 span {
+            background: linear-gradient(135deg, #74b9ff, #ffffff, #a29bfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: #d1d8e0;
+            max-width: 680px;
+            margin: 0 auto 38px;
+            line-height: 1.6;
+        }
+
+        .download-box { margin-bottom: 45px; }
+
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            background: linear-gradient(135deg, #00a8ff 0%, #2b7de9 100%);
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.25rem;
+            font-weight: 800;
+            padding: 20px 42px;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(43, 125, 233, 0.55), inset 0 2px 0 rgba(255,255,255,0.3);
+            transition: all 0.25s ease;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 18px 38px rgba(43, 125, 233, 0.75);
+        }
+
+        .btn-download svg { width: 28px; height: 28px; fill: currentColor; }
+
+        .win-info { margin-top: 12px; font-size: 0.85rem; color: #a5b1c2; }
+
+        /* Видеоплеер для реклама.mp4 */
+        .video-card {
+            background: var(--glass);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 22px;
+            padding: 22px;
+            max-width: 780px;
+            margin: 0 auto 55px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+        }
+
+        .video-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 14px;
+        }
+
+        video {
+            width: 100%;
+            border-radius: 14px;
+            background: #000;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            outline: none;
+        }
+
+        .video-hint {
+            font-size: 0.8rem;
+            color: #a5b1c2;
+            margin-top: 10px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            text-align: left;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 26px 22px;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(116, 185, 255, 0.6);
+        }
+
+        .card-icon { font-size: 2.2rem; margin-bottom: 12px; }
+        .card h3 { font-size: 1.15rem; margin-bottom: 8px; color: #fff; }
+        .card p { font-size: 0.9rem; color: #cbd5e1; line-height: 1.5; }
+
+        footer {
+            position: relative;
+            z-index: 5;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+            color: #778ca3;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+    <div class="garland-container" id="garland"></div>
+
+    <div class="container">
+        <div class="new-year-badge">🎄 С наступающим 2026 годом! 🎄</div>
+
+        <h1><span>Сезоны</span> — живой снег на ваш рабочий стол</h1>
+        <p class="subtitle">
+            Создайте настоящую зимнюю сказку прямо поверх ваших обоев Windows! 
+            Пушистый снегопад, пролетающий Дед Мороз на санях, яркие гирлянды, ёлки и снеговик — 
+            и всё это совершенно не мешает работе и играм.
+        </p>
+
+        <!-- Кнопка скачивания (имя файла в href должно совпадать с вашим файлом в папке) -->
+        <div class="download-box">
+            <a href="Seasons_Setup.exe" download class="btn-download">
+                <svg viewBox="0 0 24 24">
+                    <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
+                </svg>
+                Скачать для Windows Бесплатно
+            </a>
+            <div class="win-info">Поддерживается Windows 10 и Windows 11 · Безопасно и без рекламы</div>
+        </div>
+
+        <!-- Видеоплеер, читающий реклама.mp4 из текущей папки -->
+        <div class="video-card">
+            <div class="video-title">🎬 Видео-обзор программы «Сезоны»</div>
+            <video id="ad-video" controls autoplay muted loop playsinline>
+                <source src="./Sistems/Обзор.mp4" type="video/mp4">
+                Ваш браузер не поддерживает воспроизведение видео.
+            </video>
+            <div class="video-hint">
+                Нажмите на значок динамика в плеере, чтобы включить звук видео
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="card">
+                <div class="card-icon">❄️</div>
+                <h3>Настройка снегопада</h3>
+                <p>Регулируйте количество снежинок от лёгкой метели до густого снегопада и выбирайте скорость их падения.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎅</div>
+                <h3>Дед Мороз на санях</h3>
+                <p>Волшебный Дед Мороз периодически пролетает через весь экран, создавая праздничное настроение.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🖼️</div>
+                <h3>6 режимов фона</h3>
+                <p>Работает поверх ваших родных обоев Windows или с готовыми сценами: Ночной город, Деревня, Лес, Звёздное небо.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🖱️</div>
+                <h3>Не мешает работе</h3>
+                <p>Оверлей пропускает клики мыши насквозь — вы спокойно нажимаете на ярлыки и работаете в любых окнах.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2025–2026 Программа «Сезоны» для Windows · Пусть новый 2026 год принесёт тепло и чудеса!
+    </footer>
+
+    <script>
+        const garland = document.getElementById('garland');
+        const bulbCount = Math.floor(window.innerWidth / 45);
+        for (let i = 0; i < bulbCount; i++) {
+            const b = document.createElement('div');
+            b.className = 'bulb';
+            garland.appendChild(b);
+        }
+
+        const canvas = document.getElementById('bg-canvas');
